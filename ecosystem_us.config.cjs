@@ -5,7 +5,9 @@ module.exports = {
       // 必须用绝对路径的 npm:pm2 对已存在的 app 不会更新 script path,
       // 而原先写 "script: npx" 会被解析成 npm 并把 --port/--host 当成 npm 配置吃掉
       // (2026-12-03 实测)。package.json 里已有 "preview": "vite preview" 脚本。
-      script: "/usr/local/node-v24.10.0-linux-x64/bin/npm",
+      // 用系统级 node 的稳定软链 /usr/local/node(指向 /usr/local/node-v24.23.0-linux-x64),
+      // 以后升 node 只换软链,这里和 pm2-root.service 都不用改。
+      script: "/usr/local/node/bin/npm",
       args: "run preview -- --port 8040 --host 0.0.0.0",
       cwd: "/srv2/inclusive_us",
       max_memory_restart: "1G",
