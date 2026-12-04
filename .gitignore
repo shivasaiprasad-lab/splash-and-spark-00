@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# 部署脚本构建暂存目录(update_inclusive_website.sh)
+dist.new
+dist.old
 *.local
 
 # Editor directories and files
