@@ -14,6 +14,10 @@ module.exports = {
       log_date_format: "YYYY-MM-DD HH:mm:ss",
       env: {
         NODE_ENV: "production",
+        // 写死 PATH,不再依赖「谁启动了 pm2」的 shell 环境。
+        // 否则从交互 shell(带 nvm 的 24.12.0)启动时,app 继承的 PATH 里会
+        // 混进 nvm 的 node,和 systemd/部署脚本用的系统 node 不一致。
+        PATH: "/usr/local/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         // 安全:加载 Vite 防御守卫,拦截 RCE 利用路径与已知 C2(2026-12-03 事件后加装)
         NODE_OPTIONS: "--require /opt/vite_guard.cjs"
       }
